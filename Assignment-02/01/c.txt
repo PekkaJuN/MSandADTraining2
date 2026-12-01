@@ -1,0 +1,7 @@
+curl -v http://localhost:8080/locations/1
+
+curl -X DELETE http://localhost:8080/locations/1/  
+
+curl -X POST http://localhost:8080/locations/ \
+  -H "Content-Type: application/json" \
+  -d '{"lat": 90, "lon": 90}'

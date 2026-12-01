@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Locations</title>
+</head>
+
+<body>
+    <h1>Locations</h1>
+    <ul id="locations"></ul>
+    <script>
+        async function getData() {
+            const url = "http://localhost:8080/api/locations";
+            const list = document.getElementById("locations");
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`Response status: ${response.status}`);
+                }
+
+                const result = await response.json();
+
+                list.innerHTML = ""; // clear old items if called again
+                result.forEach((loc) => {
+                    const li = document.createElement("li");
+                    li.textContent = `#${loc.id}: ${loc.latitude}, ${loc.longitude}`;
+                    list.appendChild(li);
+                });
+            } catch (error) {
+                console.error(error.message);
+                list.textContent = "Could not load locations.";
+            }
+        }
+
+        getData();
+    </script>
+</body>
+
+</html>

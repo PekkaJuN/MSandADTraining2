@@ -1,0 +1,15 @@
+GET https://swapi.py4e.com/api/people/1/
+
+###
+
+GET https://swapi.py4e.com/api/people/
+
+###
+GET https://swapi.py4e.com/api/people/10/
+
+###
+DELETE https://swapi.py4e.com/api/people/10/
+
+###
+POST https://swapi.py4e.com/api/people/10/
+
