@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReactJS</title>
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+</head>
+
+<body>
+    <h1>ReactJS</h1>
+    <div id="root"></div>
+    <div id="root2"></div>
+    <div id="root3"></div>
+    <div id="root4"></div>
+    <script type="text/babel">
+        /*
+        // Get reference to the div
+         const myDiv = document.getElementById("root");
+ 
+         // Create link
+         const link = React.createElement(
+             "a",
+             { href: "https://react.dev/" },
+             "React",
+         );
+ 
+         // Get the root element of our app
+         const root = ReactDOM.createRoot(myDiv);
+ 
+         // Inject the link inside of root (div)
+         root.render(link);
+         */
+        /*
+        function Link(props) {
+            console.log(props);
+            return <a href={props.link}>{props.text}</a>;
+            //return <a href={props.link}>{props.text}</a>;
+        }
+        */
+
+        //const Link = (props) => <a href={props.link}>{props.text}</a>;
+        function Link(props) {
+            return <a href={props.link}>{props.text}</a>;
+        }
+
+        function CloudResources() {
+            return (
+                <ul>
+                    <li>
+                        <Link link="https://aws.amazon.com" text="Amazon Web Services (AWS)" />
+                    </li>
+                    <li>
+                        <Link
+                            link="https://cloud.google.com"
+                            text="Google Cloud Platform (GCP)"
+                        />
+                    </li>
+                    <li>
+                        <Link link="https://azure.microsoft.com" text="Microsoft Azure" />
+                    </li>
+                </ul>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        //root.render(<Link link="https://www.google.com" text="google" />);
+        root.render(<CloudResources />);
+
+        function App() {
+            const hello = <li>Hello World</li>;
+            return <ul>{[hello, hello, hello, hello]}</ul>;
+        }
+
+        const root2 = ReactDOM.createRoot(document.getElementById("root2"));
+        root2.render(<App />);
+
+        function List({ amount, txt }) {
+            const items = [];
+            for (let i = 0; i < amount; i++) {
+                items.push(<li key={i}>{txt}</li>);
+            }
+            return <ul>{items}</ul>;
+        }
+        const root3 = ReactDOM.createRoot(document.getElementById("root3"));
+        root3.render(<List amount={4} txt="Buy Milk" />);
+
+
+        function MyComponent() {
+            return (
+                <ul>
+                    {Array.from({ length: 5 }).map((_, index) => (
+                        <li key={index}>Hello</li>
+                    ))}
+                </ul>
+            );
+        }
+        const root4 = ReactDOM.createRoot(document.getElementById("root4"));
+        root4.render(<MyComponent />);
+    </script>
+</body>
+
+</html>
